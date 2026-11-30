@@ -3,11 +3,17 @@
 // - Ручной выбор через переключатель RU / EN запоминается и дальше важнее автоопределения.
 // - Поисковых и ИИ-ботов не трогаем: каждая версия индексируется по своему адресу (hreflang).
 // - Переадресация только между парными страницами и не больше одного раза за сессию.
+import { ARTICLES, articleLang, articlePath } from '@/lib/articles';
+
 const PAIRS: [string, string][] = [
   ['/', '/en/'],
   ['/klubnyi-dom/', '/en/clubhouse/'],
   ['/o-klube/', '/en/about/'],
   ['/privacy/', '/en/privacy/'],
+  // Статьи блога, у которых есть перевод.
+  ...ARTICLES.filter((a) => articleLang(a) === 'ru' && a.pairSlug).map(
+    (a): [string, string] => [articlePath(a.slug, 'ru'), articlePath(a.pairSlug as string, 'en')],
+  ),
 ];
 
 export const LANG_DETECT_SCRIPT = `(function(){

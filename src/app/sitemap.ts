@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
-import { ARTICLES } from '@/lib/articles';
+import { ARTICLES, articleLang, articleLangHrefs, articlePath } from '@/lib/articles';
 import { PASSPORT } from '@/lib/passport';
 import { ROUTES, type PageKey } from '@/lib/i18n';
 
@@ -29,11 +29,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }),
     ...pair('clubhouse', { lastModified: now, changeFrequency: 'monthly', priority: 0.8 }),
-    ...ARTICLES.map((a) => ({
-      url: `${SITE.url}/blog/${a.slug}/`,
-      lastModified: new Date(a.updatedAt ?? a.publishedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    ...ARTICLES.map((a) => {
+      const h = articleLangHrefs(a);
+      return {
+        url: `${SITE.url}${articlePath(a.slug, articleLang(a))}`,
+        lastModified: new Date(a.updatedAt ?? a.publishedAt),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+        ...(a.pairSlug
+          ? {
+              alternates: {
+                languages: {
+                  ru: `${SITE.url}${h.ru}`,
+                  en: `${SITE.url}${h.en}`,
+                  'x-default': `${SITE.url}${h.ru}`,
+                },
+              },
+            }
+          : {}),
+      };
+    }),
   ];
 }

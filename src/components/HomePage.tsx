@@ -184,8 +184,8 @@ export default function HomePage({ lang = 'ru' }: { lang?: Lang }) {
       <a id="apply" aria-hidden />
       <Join lang={lang} />
       <FAQ lang={lang} />
-      {/* Блог только на русском — на английской главной блок не показываем. */}
-      {lang === 'ru' && <Blog />}
+      {/* На каждой главной — статьи своего языка; если их нет, блок не выводится. */}
+      <Blog lang={lang} />
       <Footer lang={lang} />
       <StickyCTA lang={lang} />
       <ContactWidget lang={lang} />

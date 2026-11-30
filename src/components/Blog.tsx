@@ -2,11 +2,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useMounted, reveal } from '@/lib/useMounted';
-import { ARTICLES } from '@/lib/articles';
+import { articlesFor, articlePath } from '@/lib/articles';
+import type { Lang } from '@/lib/i18n';
 import { asset } from '@/lib/site';
 
-export default function Blog() {
+export default function Blog({ lang = 'ru' }: { lang?: Lang }) {
   const m = useMounted();
+  const en = lang === 'en';
+  const posts = articlesFor(lang);
+  if (posts.length === 0) return null;
   return (
     <section
       id="blog"
@@ -27,7 +31,7 @@ export default function Blog() {
           <div>
             <div className="eyebrow" style={{ marginBottom: 16 }}>
               <span className="eyebrow-line" />
-              <span className="eyebrow-text">Журнал клуба</span>
+              <span className="eyebrow-text">{en ? 'Club journal' : 'Журнал клуба'}</span>
             </div>
             <h2
               className="osw"
@@ -39,7 +43,7 @@ export default function Blog() {
                 textTransform: 'uppercase',
               }}
             >
-              <span style={{ color: 'var(--heading)' }}>Блог</span>{' '}
+              <span style={{ color: 'var(--heading)' }}>{en ? 'Blog' : 'Блог'}</span>{' '}
               <span style={{ color: 'var(--accent)' }}>Vision</span>
             </h2>
           </div>
@@ -49,8 +53,8 @@ export default function Blog() {
           className="vc-blog-grid"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 24 }}
         >
-          {ARTICLES.map((p, i) => {
-            const date = new Date(p.publishedAt).toLocaleDateString('ru-RU', {
+          {posts.map((p, i) => {
+            const date = new Date(p.publishedAt).toLocaleDateString(en ? 'en-GB' : 'ru-RU', {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
@@ -58,7 +62,7 @@ export default function Blog() {
             return (
               <Link
                 key={p.slug}
-                href={`/blog/${p.slug}/`}
+                href={articlePath(p.slug, lang)}
                 className="vc-post"
                 style={{
                   display: 'flex',
@@ -134,7 +138,7 @@ export default function Blog() {
                       color: 'var(--text)',
                     }}
                   >
-                    Читать
+                    {en ? 'Read' : 'Читать'}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7M9 7h8v8" />
                     </svg>

@@ -1,3 +1,6 @@
+import type { Lang } from '@/lib/i18n';
+import { REFERENCE_ARTICLES } from '@/lib/articles-reference';
+
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string; id: string }
@@ -24,6 +27,10 @@ export interface Article {
   toc: Array<{ id: string; label: string }>;
   body: Block[];
   relatedSlugs?: string[];
+  /** Язык статьи. По умолчанию русский (/blog/), английские живут под /en/blog/. */
+  lang?: Lang;
+  /** slug той же статьи на другом языке — для переключателя RU / EN и hreflang. */
+  pairSlug?: string;
 }
 
 export const ARTICLES: Article[] = [
@@ -746,9 +753,32 @@ export const ARTICLES: Article[] = [
     ],
     relatedSlugs: ['kak-nayti-biznes-partnera-v-dubae', 'rynok-oae-2026-kuda-idut-dengi'],
   },
+  ...REFERENCE_ARTICLES,
 ];
 
-export const getArticleBySlug = (slug: string): Article | undefined =>
-  ARTICLES.find((a) => a.slug === slug);
+export const articleLang = (a: Article): Lang => a.lang ?? 'ru';
 
-export const getAllSlugs = (): string[] => ARTICLES.map((a) => a.slug);
+/** Статьи одного языка, новые сверху. */
+export const articlesFor = (lang: Lang): Article[] =>
+  ARTICLES.filter((a) => articleLang(a) === lang).sort((x, y) =>
+    y.publishedAt.localeCompare(x.publishedAt),
+  );
+
+export const getArticleBySlug = (slug: string, lang: Lang = 'ru'): Article | undefined =>
+  ARTICLES.find((a) => a.slug === slug && articleLang(a) === lang);
+
+export const getAllSlugs = (lang: Lang = 'ru'): string[] => articlesFor(lang).map((a) => a.slug);
+
+/** Адрес статьи: /blog/slug/ или /en/blog/slug/. */
+export const articlePath = (slug: string, lang: Lang): string =>
+  lang === 'en' ? `/en/blog/${slug}/` : `/blog/${slug}/`;
+
+/** Пара ru ↔ en для переключателя языка; если перевода нет — главная другого языка. */
+export const articleLangHrefs = (a: Article): Record<Lang, string> => {
+  const own = articleLang(a);
+  const other: Lang = own === 'ru' ? 'en' : 'ru';
+  return {
+    [own]: articlePath(a.slug, own),
+    [other]: a.pairSlug ? articlePath(a.pairSlug, other) : other === 'en' ? '/en/' : '/',
+  } as Record<Lang, string>;
+};

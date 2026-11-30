@@ -94,18 +94,30 @@ function BlockRender({ block }: { block: Block }) {
   }
 }
 
-// Split on **bold** into React text + <strong> nodes. No HTML injection possible.
+// Split on **bold** and [text](url) into React nodes. No HTML injection possible.
+// Внешние ссылки (источники цифр) открываются в новой вкладке, внутренние — как обычно.
 function inline(s: string): ReactNode {
-  const parts = s.split(/(\*\*[^*]+\*\*)/g);
+  const parts = s.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
   return (
     <>
-      {parts.map((p, i) =>
-        p.startsWith('**') && p.endsWith('**') ? (
-          <strong key={i}>{p.slice(2, -2)}</strong>
-        ) : (
-          <Fragment key={i}>{p}</Fragment>
-        )
-      )}
+      {parts.map((p, i) => {
+        if (p.startsWith('**') && p.endsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
+        const link = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+        if (link) {
+          const [, text, url] = link;
+          const external = /^https?:\/\//.test(url);
+          return (
+            <a
+              key={i}
+              href={url}
+              {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              {text}
+            </a>
+          );
+        }
+        return <Fragment key={i}>{p}</Fragment>;
+      })}
     </>
   );
 }

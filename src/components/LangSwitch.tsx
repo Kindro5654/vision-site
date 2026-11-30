@@ -6,10 +6,13 @@ export default function LangSwitch({
   lang,
   page = 'home',
   className,
+  hrefs,
 }: {
   lang: Lang;
   page?: PageKey;
   className?: string;
+  /** Явные адреса для страниц вне ROUTES (статьи блога). */
+  hrefs?: Record<Lang, string>;
 }) {
   const items: { code: Lang; label: string; title: string }[] = [
     { code: 'ru', label: 'RU', title: lang === 'en' ? 'Switch to Russian' : 'Русская версия' },
@@ -35,7 +38,7 @@ export default function LangSwitch({
             </span>
           ) : (
             <a
-              href={href(page, it.code)}
+              href={hrefs ? hrefs[it.code] : href(page, it.code)}
               hrefLang={it.code}
               lang={it.code}
               title={it.title}
