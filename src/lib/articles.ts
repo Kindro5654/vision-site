@@ -16,6 +16,10 @@ export interface Article {
   slug: string;
   title: string;
   description: string;
+  /** Короткий title для выдачи (≤ 55 симв.), если H1 длиннее. */
+  seoTitle?: string;
+  /** Короткий description для выдачи (≤ 160 симв.). */
+  seoDescription?: string;
   category: string;
   keywords: string[];
   publishedAt: string;

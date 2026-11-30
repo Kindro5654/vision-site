@@ -17,6 +17,9 @@ const chooseRu: Article = {
   pairSlug: 'business-clubs-in-dubai-how-to-choose',
   lang: 'ru',
   title: 'Бизнес-клубы Дубая: как выбрать клуб в 2026 году. Типы, порог входа, цены',
+  seoTitle: 'Бизнес-клубы Дубая 2026: как выбрать клуб, типы и цены',
+  seoDescription:
+    'Четыре типа бизнес-клубов в Дубае: порог входа, язык и цены от бесплатных до $35 000 в год. Признаки сильного клуба и 7 вопросов до вступления.',
   description:
     'Какие бизнес-клубы есть в Дубае, чем они отличаются и как выбрать свой: закрытые клубы с форум-группами, клубы с клубным домом, форумы первых лиц и открытые сообщества. Порог оборота, цены по типам клубов и 7 вопросов, которые стоит задать клубу до вступления.',
   category: 'Справочник',
@@ -65,6 +68,10 @@ const chooseRu: Article = {
 
     { type: 'h2', id: 'table', text: 'Типы бизнес-клубов Дубая в одной таблице' },
     {
+      type: 'p',
+      text: 'Главное различие между бизнес-клубами Дубая — порог входа и цена. Русскоязычные закрытые клубы принимают от $1 млн годового оборота и стоят $10 000–12 500 в год. Клубы с клубным домом стоят от ~37 000 AED за первый год, форумы первых лиц — $6 000–10 000 при строгих требованиях к выручке. Деловые ассоциации берут 3 000–7 000 AED в год, открытые сообщества бесплатны.',
+    },
+    {
       type: 'table',
       headers: ['Тип', 'Порог входа', 'Язык', 'Цена', 'Что даёт'],
       rows: [
@@ -81,6 +88,10 @@ const chooseRu: Article = {
     },
 
     { type: 'h2', id: 'goal', text: 'Какой бизнес-клуб подходит под вашу задачу' },
+    {
+      type: 'p',
+      text: 'Выбор бизнес-клуба зависит от задачи. Для сделок, партнёров и окружения на русском подходит закрытый клуб с форум-группами. Для статусных встреч на английском — клуб с клубным домом, для CEO крупных компаний — форум первых лиц, для торговли с конкретной страной — деловая ассоциация.',
+    },
     {
       type: 'table',
       headers: ['Ваша задача', 'Какой тип клуба смотреть'],
@@ -99,6 +110,10 @@ const chooseRu: Article = {
 
     { type: 'h2', id: 'criteria', text: 'По каким признакам отличить сильный бизнес-клуб' },
     {
+      type: 'p',
+      text: 'Сильный бизнес-клуб отличают семь признаков: отбор, высокий средний оборот участников, форум-группы, регулярные живые встречи, менеджер, который знакомит, своё пространство и партнёрские клубы в других странах. Чем больше признаков совпадает, тем выше шанс, что членство окупится сделками и партнёрами.',
+    },
+    {
       type: 'ul',
       items: [
         '**Отбор и проверка.** Сильный клуб кому-то отказывает. Если вступить может любой, кто заплатил, состав будет случайным.',
@@ -112,6 +127,10 @@ const chooseRu: Article = {
     },
 
     { type: 'h2', id: 'questions', text: '7 вопросов, которые стоит задать клубу до вступления' },
+    {
+      type: 'p',
+      text: 'До оплаты взноса задайте клубу семь вопросов. Ответы покажут, с кем вы будете общаться на самом деле, как часто проходят встречи и за что придётся платить сверх взноса.',
+    },
     {
       type: 'ol',
       items: [
@@ -192,6 +211,9 @@ const chooseEn: Article = {
   pairSlug: 'biznes-kluby-dubaya-kak-vybrat',
   lang: 'en',
   title: 'Business Clubs in Dubai: How to Choose One in 2026. Types, Entry Criteria and Prices',
+  seoTitle: 'Best Business Clubs in Dubai 2026: How to Choose',
+  seoDescription:
+    'Four types of business networking clubs in Dubai: entry criteria, language and prices from free to $35,000 a year, plus 7 questions to ask before joining.',
   description:
     'What business clubs exist in Dubai, how they differ and how to pick the right one: private clubs with forum groups, clubhouse clubs, peer organisations for CEOs and open communities. Revenue thresholds, prices by club type and 7 questions to ask before you join.',
   category: 'Guide',
@@ -239,6 +261,10 @@ const chooseEn: Article = {
 
     { type: 'h2', id: 'table', text: 'Types of business clubs in Dubai at a glance' },
     {
+      type: 'p',
+      text: 'The main differences between business clubs in Dubai are entry criteria and price. Russian-speaking private clubs require $1M+ in annual revenue and cost $10,000–12,500 a year. Clubhouse clubs start at ~AED 37,000 in year one, peer organisations for CEOs cost $6,000–10,000 with strict revenue requirements, business associations charge AED 3,000–7,000 a year, and open communities are free.',
+    },
+    {
       type: 'table',
       headers: ['Type', 'Entry criteria', 'Language', 'Price', 'What you get'],
       rows: [
@@ -255,6 +281,10 @@ const chooseEn: Article = {
     },
 
     { type: 'h2', id: 'goal', text: 'Which business club fits your goal?' },
+    {
+      type: 'p',
+      text: 'The right business club depends on your goal. For deals, partners and a Russian-speaking circle, choose a private club with forum groups. For prestigious meetings in English, choose a clubhouse club; for CEOs of large companies, a peer organisation; for trade with a specific country, a business association.',
+    },
     {
       type: 'table',
       headers: ['Your goal', 'Which type to look at'],
@@ -273,6 +303,10 @@ const chooseEn: Article = {
 
     { type: 'h2', id: 'criteria', text: 'How to spot a strong business club' },
     {
+      type: 'p',
+      text: 'A strong business club has seven signs: selection, high average member revenue, forum groups, regular live meetings, a manager who makes introductions, its own space and partner clubs abroad. The more of these a club has, the more likely membership pays for itself through deals and partners.',
+    },
+    {
       type: 'ul',
       items: [
         '**Selection and vetting.** A strong club turns people down. If anyone who pays can join, the membership will be random.',
@@ -286,6 +320,10 @@ const chooseEn: Article = {
     },
 
     { type: 'h2', id: 'questions', text: '7 questions to ask a club before joining' },
+    {
+      type: 'p',
+      text: 'Ask a club these seven questions before you pay. The answers show who you will actually meet, how often meetings happen and what you will pay on top of the fee.',
+    },
     {
       type: 'ol',
       items: [
@@ -366,6 +404,9 @@ const costRu: Article = {
   pairSlug: 'business-club-membership-cost-dubai',
   lang: 'ru',
   title: 'Сколько стоит членство в бизнес-клубе в Дубае в 2026 году: цены и что входит',
+  seoTitle: 'Сколько стоит бизнес-клуб в Дубае в 2026 году: цены',
+  seoDescription:
+    'Членство в бизнес-клубе в Дубае стоит от 0 до 128 500 AED в год. Цены по типам клубов, из чего складывается взнос и что входит за $12 500 в год.',
   description:
     'Цены на членство в бизнес-клубах Дубая на 2026 год по типам клубов: от бесплатных сообществ до 128 500 AED в год. Из чего складывается взнос, что входит в членство Vision Club за $12 500 в год и о чём спросить клуб до оплаты.',
   category: 'Справочник',
@@ -396,6 +437,10 @@ const costRu: Article = {
   body: [
     { type: 'h2', id: 'levels', text: 'Короткий ответ: сколько стоит бизнес-клуб в Дубае' },
     {
+      type: 'p',
+      text: 'Членство в бизнес-клубе в Дубае стоит от 0 до 128 500 AED (около $35 000) в год. Открытые сообщества бесплатны, деловые ассоциации стоят 3 000–7 000 AED в год, русскоязычные закрытые клубы — $10 000–12 500 в год. Клубы с клубным домом стоят от ~37 000 AED за первый год.',
+    },
+    {
       type: 'table',
       headers: ['Тип клуба', 'Цена', 'Как платят'],
       rows: [
@@ -415,6 +460,10 @@ const costRu: Article = {
 
     { type: 'h2', id: 'structure', text: 'Из чего складывается цена членства в бизнес-клубе' },
     {
+      type: 'p',
+      text: 'Цена членства в бизнес-клубе складывается из пяти частей: вступительный взнос, годовой взнос, взнос местного отделения, расходы внутри клуба и особые тарифы. В русскоязычных клубах обычно есть только годовой взнос, международные добавляют к нему разовый вступительный.',
+    },
+    {
       type: 'ul',
       items: [
         '**Разовый вступительный взнос.** Его берут международные клубы и глобальные форумы: обычно от $3 500 до 15 750 AED. Платится один раз при вступлении.',
@@ -430,6 +479,10 @@ const costRu: Article = {
     },
 
     { type: 'h2', id: 'vision', text: 'Сколько стоит Vision Club и что входит в членство' },
+    {
+      type: 'p',
+      text: 'Членство в Vision Club стоит $12 500 в год за офлайн-формат и $3 500 в год за онлайн-тариф. В офлайн-членство входят форум-группа, 250+ мероприятий в год, персональный бизнес-менеджер и клубный дом в Dubai Internet City.',
+    },
     {
       type: 'table',
       headers: ['Тариф', 'Цена', 'Для кого'],
@@ -518,6 +571,9 @@ const costEn: Article = {
   pairSlug: 'skolko-stoit-biznes-klub-v-dubae',
   lang: 'en',
   title: 'How Much Does Business Club Membership Cost in Dubai in 2026? Prices and What’s Included',
+  seoTitle: 'Business Club Membership Cost in Dubai (2026)',
+  seoDescription:
+    'Business club membership in Dubai costs from free to AED 128,500 a year. Prices by club type, how fees work and what $12,500 a year includes.',
   description:
     'Business club membership prices in Dubai for 2026 by club type, from free communities to AED 128,500 a year. How fees are structured, what Vision Club membership includes for $12,500 a year and what to ask a club before you pay.',
   category: 'Guide',
@@ -548,6 +604,10 @@ const costEn: Article = {
   body: [
     { type: 'h2', id: 'levels', text: 'Short answer: how much does a business club in Dubai cost?' },
     {
+      type: 'p',
+      text: 'Business club membership in Dubai costs from nothing to AED 128,500 (about $35,000) a year. Open communities are free, business associations cost AED 3,000–7,000 a year and Russian-speaking private clubs cost $10,000–12,500 a year. Clubhouse clubs start at ~AED 37,000 in year one.',
+    },
+    {
       type: 'table',
       headers: ['Club type', 'Price', 'How you pay'],
       rows: [
@@ -567,6 +627,10 @@ const costEn: Article = {
 
     { type: 'h2', id: 'structure', text: 'How business club membership fees are structured' },
     {
+      type: 'p',
+      text: 'A business club membership fee has five parts: a joining fee, an annual fee, local chapter dues, spending inside the club and special rates. Russian-speaking clubs usually charge only an annual fee, while international clubs add a one-off joining fee.',
+    },
+    {
       type: 'ul',
       items: [
         '**One-off joining fee.** Charged by international clubs and global organisations, typically from $3,500 to AED 15,750. You pay it once, when you join.',
@@ -582,6 +646,10 @@ const costEn: Article = {
     },
 
     { type: 'h2', id: 'vision', text: 'How much does Vision Club cost, and what’s included?' },
+    {
+      type: 'p',
+      text: 'Vision Club membership costs $12,500 a year in person and $3,500 a year for the online plan. In-person membership includes a forum group, 250+ events a year, a personal business manager and the clubhouse in Dubai Internet City.',
+    },
     {
       type: 'table',
       headers: ['Plan', 'Price', 'Who it is for'],

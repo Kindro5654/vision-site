@@ -71,8 +71,8 @@ export function articleMetadata(a: Article | undefined): Metadata {
   const url = `${SITE.url}${articlePath(a.slug, lang)}`;
   const hrefs = articleLangHrefs(a);
   return {
-    title: a.title,
-    description: a.description,
+    title: a.seoTitle ?? a.title,
+    description: a.seoDescription ?? a.description,
     keywords: a.keywords,
     alternates: {
       canonical: url,
@@ -91,8 +91,8 @@ export function articleMetadata(a: Article | undefined): Metadata {
       type: 'article',
       locale: OG_LOCALE[lang],
       url,
-      title: a.title,
-      description: a.description,
+      title: a.seoTitle ?? a.title,
+      description: a.seoDescription ?? a.description,
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt ?? a.publishedAt,
       images: [{ url: a.cover, width: 1200, height: 630, alt: a.coverAlt }],
@@ -100,8 +100,8 @@ export function articleMetadata(a: Article | undefined): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: a.title,
-      description: a.description,
+      title: a.seoTitle ?? a.title,
+      description: a.seoDescription ?? a.description,
       images: [a.cover],
     },
   };
