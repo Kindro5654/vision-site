@@ -6,7 +6,7 @@ export const forumEn: Article = {
   lang: 'en',
   seoTitle: 'What Is a Forum Group? A Peer Board for Business Owners',
   seoDescription:
-    'A forum group is a monthly meeting of 8–12 business owners of the same scale. How it works, how it differs from a mastermind or coaching, and who it suits.',
+    'A forum group is a monthly meeting of 8–10 business owners of the same scale. How it works, how it differs from a mastermind or coaching, and who it suits.',
   title: 'Why Business Owners Need a Forum Group: How a Private Board of 10 Peers Speeds Up Decisions',
   description:
     'A close look at the forum group: where the format came from, how a group of 10 peers works without outside experts, how it differs from a mastermind and coaching, three real-life use cases and the rules of the club protocol.',
@@ -45,7 +45,7 @@ export const forumEn: Article = {
     },
     {
       type: 'p',
-      text: 'A forum group is a regular, closed meeting of 8–12 entrepreneurs running businesses of a similar size, where each member in turn brings a live business or personal issue and receives not advice, but the honest experience of the others in the room. The difference between advice and experience matters a great deal: anyone can give advice without understanding the situation, whereas experience, by definition, rests only on what a person has already been through.',
+      text: 'A forum group is a regular, closed meeting of 8–10 entrepreneurs running businesses of a similar size, where each member in turn brings a live business or personal issue and receives not advice, but the honest experience of the others in the room. The difference between advice and experience matters a great deal: anyone can give advice without understanding the situation, whereas experience, by definition, rests only on what a person has already been through.',
     },
     {
       type: 'p',
@@ -106,16 +106,16 @@ export const forumEn: Article = {
     },
     {
       type: 'p',
-      text: 'A forum group rests on 3 proportions: 8–12 members, businesses of a similar size, and no outside experts. Depart from any one of them and the effect breaks down.',
+      text: 'A forum group rests on 3 proportions: 8–10 members, businesses of a similar size, and no outside experts. Depart from any one of them and the effect breaks down.',
     },
     {
       type: 'h3',
       id: 'size',
-      text: 'Group size: 8–12 people',
+      text: 'Group size: 8–10 people',
     },
     {
       type: 'p',
-      text: 'With fewer than 8, there aren’t enough perspectives and the group risks groupthink. With more than 12, there isn’t enough time for everyone to present an issue properly. The sweet spot is 10: over a 4-hour meeting, each member gets 20–25 minutes of in-depth discussion.',
+      text: 'With fewer than 8, there aren’t enough perspectives and the group risks groupthink. With more than 10, there isn’t enough time for everyone to present an issue properly. With 8–10 members, over a 4-hour meeting, each member gets 20–25 minutes of in-depth discussion.',
     },
     {
       type: 'h3',
