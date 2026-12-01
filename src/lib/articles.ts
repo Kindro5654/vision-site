@@ -10,9 +10,36 @@ export type Block =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
   | { type: 'quote'; text: string; author?: string }
-  | { type: 'table'; headers: string[]; rows: string[][] }
-  | { type: 'callout'; variant: 'accent' | 'muted'; text: string }
-  | { type: 'faq'; items: Array<{ q: string; a: string }> };
+  /** srOnly — таблица остаётся в HTML для поиска и ИИ, а глазами видна замена (например, карточки цен). */
+  | { type: 'table'; headers: string[]; rows: string[][]; srOnly?: boolean }
+  /** variant 'x' — тёмно-оранжевая плашка с крупным title слева (X Club). */
+  | { type: 'callout'; variant: 'accent' | 'muted' | 'x'; text: string; title?: string }
+  | { type: 'faq'; items: Array<{ q: string; a: string }> }
+  /** Сетка карточек 2×N. stack — на телефоне в одну колонку. */
+  | { type: 'cards'; stack?: boolean; items: CardItem[] }
+  /** Нумерованный вертикальный таймлайн этапов. */
+  | { type: 'steps'; items: Array<{ title: string; text: string }> }
+  /** Заметка с иконкой «i». */
+  | { type: 'note'; text: string }
+  /** Фото + подпись. */
+  | { type: 'photo'; src: string; alt: string; width: number; height: number; title: string; text: string }
+  /** Карточки цен; hot — оранжевая. */
+  | { type: 'prices'; items: Array<{ name: string; value: string; per: string; text: string; hot?: boolean }> };
+
+export type CardIcon = 'building' | 'target' | 'shield';
+
+export interface CardItem {
+  /** Крупная цифра/подпись сверху. */
+  big?: string;
+  icon?: CardIcon;
+  /** Маленькая надпись капсом (вместо заголовка). */
+  kicker?: string;
+  title?: string;
+  text: string;
+  variant?: 'accent' | 'dashed';
+  /** На всю ширину сетки, цифра слева. */
+  wide?: boolean;
+}
 
 export interface Article {
   slug: string;
@@ -30,6 +57,10 @@ export interface Article {
   cover: string;
   coverAlt: string;
   intro: string;
+  /** Блок «Коротко»: до 3 ключевых цифр под вводным абзацем. Нет поля — только абзац. */
+  tldr?: Array<{ label: string; value: string; note?: string; accent?: boolean }>;
+  /** Свой заголовок и текст CTA в конце статьи (иначе общий). */
+  cta?: { title: string; text: string };
   toc: Array<{ id: string; label: string }>;
   body: Block[];
   relatedSlugs?: string[];

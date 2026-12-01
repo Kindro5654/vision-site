@@ -7,10 +7,13 @@ import {
   articleLangHrefs,
   articlePath,
   type Article,
+  type Block,
 } from '@/lib/articles';
 import { SITE, asset } from '@/lib/site';
 import { OG_LOCALE, SCHEMA_LANG, anchor, href, type Lang } from '@/lib/i18n';
-import ArticleContent from '@/components/ArticleContent';
+import ArticleBlock from '@/components/ArticleContent';
+import ArticleScroll from '@/components/ArticleScroll';
+import './article-blog.css';
 import LangSwitch from '@/components/LangSwitch';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
@@ -24,7 +27,13 @@ const COPY = {
     blog: 'Блог',
     crumbs: 'Хлебные крошки',
     toc: 'Содержание',
+    tocShow: 'Содержание ▾',
+    tocHide: 'Скрыть ▴',
+    tldr: 'Коротко',
+    read: 'чтения',
     updated: 'обновлено',
+    asideText: 'Менеджер расскажет об условиях и пригласит познакомиться с клубом.',
+    ctaPhotoAlt: 'Резиденты Vision Club на встрече',
     ctaTitle: 'Хотите обсудить это внутри Vision Club?',
     ctaText:
       'Резиденты клуба — 220+ предпринимателей в Дубае и 1 200+ резидентов международного Альянса клубов. Оставьте заявку — менеджер клуба свяжется с вами.',
@@ -38,7 +47,7 @@ const COPY = {
       { anchor: 'alliance', title: 'Международный Альянс клубов', text: 'Vision — часть сети клубов в 10 странах: США, Европа, Ближний Восток, Азия.' },
       { anchor: 'apply', title: 'Подать заявку в клуб', text: 'Оставьте контакты — менеджер клуба свяжется, расскажет об условиях и пригласит на встречу.' },
     ],
-    allPosts: '← Все статьи блога',
+    allPosts: 'Все статьи блога →',
     dateLocale: 'ru-RU',
   },
   en: {
@@ -46,7 +55,13 @@ const COPY = {
     blog: 'Blog',
     crumbs: 'Breadcrumbs',
     toc: 'Contents',
+    tocShow: 'Contents ▾',
+    tocHide: 'Hide ▴',
+    tldr: 'In short',
+    read: 'read',
     updated: 'updated',
+    asideText: 'A club manager will explain the terms and invite you to get to know the club.',
+    ctaPhotoAlt: 'Vision Club members at a club event',
     ctaTitle: 'Want to discuss this inside Vision Club?',
     ctaText:
       'Vision Club brings together 220+ entrepreneurs in Dubai and 1,200+ members across the international Alliance Clubs. Apply and a club manager will get in touch.',
@@ -60,7 +75,7 @@ const COPY = {
       { anchor: 'alliance', title: 'International Alliance Clubs', text: 'Vision is part of a network of clubs in 10 countries across the US, Europe, the Middle East and Asia.' },
       { anchor: 'apply', title: 'Apply for membership', text: 'Leave your details and a club manager will explain the terms and invite you to meet.' },
     ],
-    allPosts: '← All blog posts',
+    allPosts: 'All blog posts →',
     dateLocale: 'en-GB',
   },
 } as const;
@@ -167,8 +182,37 @@ export default function ArticleView({ a }: { a: Article }) {
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(t.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' });
 
+  // Разделы: каждый H2 открывает раздел с номером 01, 02…; содержание собирается из них.
+  const sections: Array<{ id: string; title: string; label: string; blocks: Block[] }> = [];
+  for (const b of a.body) {
+    if (b.type === 'h2') {
+      const label = a.toc.find((x) => x.id === b.id)?.label ?? b.text;
+      sections.push({ id: b.id, title: b.text, label, blocks: [] });
+    } else if (sections.length) {
+      sections[sections.length - 1].blocks.push(b);
+    }
+  }
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const applyHref = anchor(lang, 'apply');
+  const ctaTitle = a.cta?.title ?? t.ctaTitle;
+  const ctaText = a.cta?.text ?? t.ctaText;
+
+  // «Vision Club» в H1 подсвечиваем оранжевым, как в макете.
+  const brand = 'Vision Club';
+  const bi = a.title.indexOf(brand);
+  const h1 =
+    bi >= 0 ? (
+      <>
+        {a.title.slice(0, bi)}
+        <span className="ab-accent">{brand}</span>
+        {a.title.slice(bi + brand.length)}
+      </>
+    ) : (
+      a.title
+    );
+
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', width: '100%' }}>
+    <main className="ab" style={{ width: '100%' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {faqLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
@@ -189,127 +233,192 @@ export default function ArticleView({ a }: { a: Article }) {
           </Link>
           <div className="article-page-head-right">
             <LangSwitch lang={lang} hrefs={articleLangHrefs(a)} />
-            <Link href={anchor(lang, 'apply')} className="vc-cta osw article-page-cta">
+            <Link href={applyHref} className="vc-cta osw article-page-cta">
               {t.apply}
             </Link>
           </div>
         </div>
       </header>
 
-      <article className="article-root">
-        <div className="article-inner">
-          <nav aria-label={t.crumbs} className="crumbs">
-            <Link href={homeHref}>{t.home}</Link>
-            <span aria-hidden>·</span>
-            <Link href={blogHref}>{t.blog}</Link>
-            <span aria-hidden>·</span>
-            <span aria-current="page">{a.category}</span>
-          </nav>
+      <div className="ab-read-progress" aria-hidden>
+        <div className="ab-read-progress__bar" />
+      </div>
 
-          <div className="article-meta">
-            <span className="article-read">{a.readingTime}</span>
-            <span aria-hidden>·</span>
-            <time dateTime={a.publishedAt}>{fmt(a.publishedAt)}</time>
-            {a.updatedAt && a.updatedAt !== a.publishedAt && (
-              <>
-                <span aria-hidden>·</span>
+      {sections.length > 0 && (
+        <details className="ab-toc-mobile">
+          <summary data-show={t.tocShow} data-hide={t.tocHide}>
+            <span className="ab-toc-mobile__current">
+              <span>
+                {pad(1)}/{pad(sections.length)}
+              </span>
+              {sections[0].label}
+            </span>
+          </summary>
+          <ol>
+            {sections.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`}>
+                  {pad(i + 1)} {s.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      <div className="a-page">
+        <div className="a-glow a-glow--1" aria-hidden />
+        <div className="a-glow a-glow--2" aria-hidden />
+        <div className="a-glow a-glow--3" aria-hidden />
+
+        <div className="a-container">
+          <header className="a-head">
+            <div className="a-head__text">
+              <nav aria-label={t.crumbs} className="ab-breadcrumbs">
+                <Link href={homeHref}>{t.home}</Link>
+                {'  ·  '}
+                <Link href={blogHref}>{t.blog}</Link>
+                {'  ·  '}
+                <span aria-current="page">{a.category}</span>
+              </nav>
+              <div className="a-meta">
+                <span className="a-rubric">{a.category}</span>
                 <span>
-                  {t.updated} <time dateTime={a.updatedAt}>{fmt(a.updatedAt)}</time>
+                  {a.readingTime} {t.read}
                 </span>
-              </>
-            )}
-            <span aria-hidden>·</span>
-            <span>{a.category}</span>
-          </div>
-
-          <h1 className="osw article-title">{a.title}</h1>
-
-          <p className="article-lead">{a.intro}</p>
-
-          <div className="article-cover">
-            <Image
-              src={asset(a.cover)}
-              alt={a.coverAlt}
-              width={1600}
-              height={900}
-              priority
-              sizes="(max-width: 820px) 100vw, 900px"
-              style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 18 }}
-            />
-          </div>
-
-          <aside className="article-toc" aria-label={t.toc}>
-            <div className="article-toc-title osw">{t.toc}</div>
-            <ol>
-              {a.toc.map((it) => (
-                <li key={it.id}>
-                  <a href={`#${it.id}`}>{it.label}</a>
-                </li>
-              ))}
-            </ol>
-          </aside>
-
-          <ArticleContent blocks={a.body} />
-
-          <aside className="article-cta">
-            <div>
-              <div className="osw article-cta-title">{t.ctaTitle}</div>
-              <p>{t.ctaText}</p>
+                <span aria-hidden>·</span>
+                <time dateTime={a.publishedAt}>{fmt(a.publishedAt)}</time>
+                {a.updatedAt && a.updatedAt !== a.publishedAt && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>
+                      {t.updated} <time dateTime={a.updatedAt}>{fmt(a.updatedAt)}</time>
+                    </span>
+                  </>
+                )}
+              </div>
+              <h1 className="ab-h-display">{h1}</h1>
             </div>
-            <Link href={anchor(lang, 'apply')} className="vc-cta osw article-cta-btn">
-              {t.ctaBtn}
-            </Link>
-          </aside>
+            <figure className="a-cover">
+              <Image
+                src={asset(a.cover)}
+                alt={a.coverAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 580px"
+              />
+            </figure>
+          </header>
+
+          <section className="ab-tldr" aria-label={t.tldr}>
+            <p className="ab-tldr__lead">{a.intro}</p>
+            {(a.tldr ?? []).slice(0, 3).map((x) => (
+              <div key={x.label} className="ab-tldr__item">
+                <div className="ab-tldr__label">{x.label}</div>
+                <div className={`ab-tldr__value${x.accent ? ' ab-accent' : ''}`}>
+                  {x.value} {x.note && <small>{x.note}</small>}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          <div className="a-body">
+            <aside className="a-aside">
+              <nav className="ab-toc" aria-label={t.toc}>
+                <div className="ab-toc__title">{t.toc}</div>
+                <ol>
+                  {sections.map((s, i) => (
+                    <li key={s.id}>
+                      <a href={`#${s.id}`} className={i === 0 ? 'is-active' : undefined}>
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+              <div className="ab-aside-cta">
+                <b>{ctaTitle}</b>
+                <p>{t.asideText}</p>
+                <Link href={applyHref}>{t.ctaBtn}</Link>
+              </div>
+            </aside>
+
+            <article data-article>
+              {sections.map((s, i) => (
+                <section key={s.id} className="a-section" id={s.id} data-label={s.label}>
+                  <div className="a-num" aria-hidden>
+                    {pad(i + 1)}
+                  </div>
+                  <h2 className="ab-h-display">{s.title}</h2>
+                  {s.blocks.map((b, j) => (
+                    <ArticleBlock key={j} block={b} />
+                  ))}
+                </section>
+              ))}
+            </article>
+          </div>
+
+          <section className="a-cta">
+            <div className="a-cta__text">
+              <h2 className="ab-h-display">{ctaTitle}</h2>
+              <p>{ctaText}</p>
+              <Link className="a-cta__btn" href={applyHref}>
+                {t.ctaBtn}
+              </Link>
+            </div>
+            <figure className="a-cta__photo">
+              <Image
+                src={asset('/assets/clubhouse/networking.webp')}
+                alt={t.ctaPhotoAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 580px"
+              />
+            </figure>
+          </section>
 
           {related.length > 0 && (
-            <section className="article-related">
-              <h2 className="osw">{t.related}</h2>
-              <ul>
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={articlePath(r.slug, lang)}>
-                      <div className="article-related-cover">
-                        <Image
-                          src={asset(r.cover)}
-                          alt={r.coverAlt}
-                          fill
-                          sizes="(max-width: 820px) 100vw, 400px"
-                          style={{ objectFit: 'cover' }}
-                        />
+            <section className="ab-related">
+              <div className="ab-related__head">
+                <h2 className="ab-h-display">{t.related}</h2>
+                <Link href={blogHref}>{t.allPosts}</Link>
+              </div>
+              <div className="ab-related__grid">
+                {related.slice(0, 3).map((r) => (
+                  <Link key={r.slug} className="ab-post-card" href={articlePath(r.slug, lang)}>
+                    <figure className="ab-post-card__img">
+                      <Image src={asset(r.cover)} alt={r.coverAlt} fill sizes="(max-width: 640px) 270px, 400px" />
+                    </figure>
+                    <div className="ab-post-card__body">
+                      <div className="ab-post-card__meta">
+                        <span>{r.category}</span> · {r.readingTime}
                       </div>
-                      <div className="article-related-meta">
-                        <span>{r.readingTime}</span>
-                        <span aria-hidden>·</span>
-                        <span>{r.category}</span>
-                      </div>
-                      <div className="osw article-related-title">{r.title}</div>
-                    </Link>
-                  </li>
+                      <div className="ab-post-card__title">{r.title}</div>
+                    </div>
+                  </Link>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
 
-          <section className="article-site-links">
-            <h2 className="osw">{t.more}</h2>
-            <ul>
-              {t.links.map((l) => (
-                <li key={l.title}>
-                  <Link href={'page' in l ? href(l.page, lang) : anchor(lang, l.anchor)}>
-                    <strong>{l.title}</strong>
-                    <span>{l.text}</span>
-                  </Link>
-                </li>
+          <section className="ab-more">
+            <h2 className="ab-h-display">{t.more}</h2>
+            <div className="ab-more__grid">
+              {t.links.map((l, i) => (
+                <Link
+                  key={l.title}
+                  className={`ab-more-link${i === t.links.length - 1 ? ' ab-more-link--accent' : ''}`}
+                  href={'page' in l ? href(l.page, lang) : anchor(lang, l.anchor)}
+                >
+                  <b>{l.title}</b>
+                  <span>{l.text}</span>
+                </Link>
               ))}
-            </ul>
+            </div>
           </section>
-
-          <div className="article-bottom-link">
-            <Link href={blogHref}>{t.allPosts}</Link>
-          </div>
         </div>
-      </article>
+      </div>
 
+      <ArticleScroll />
       <Footer lang={lang} />
       <StickyCTA lang={lang} />
       <ContactWidget lang={lang} />
