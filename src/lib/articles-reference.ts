@@ -155,7 +155,7 @@ const chooseRu: Article = {
       rows: [
         ['Кто в клубе', '220+ предпринимателей в Дубае из 70+ отраслей, средний оборот бизнеса резидента около $10 млн'],
         ['Порог и отбор', 'Оборот от $1 млн в год, каждый кандидат проходит репутационную проверку'],
-        ['Форум-группы', '18 групп равных по масштабу собственников'],
+        ['Форум-группы', 'Постоянные группы из 8–10 равных по масштабу собственников'],
         ['Мероприятия', '250+ в год: большие встречи, ужины, разборы бизнесов, подклубы по интересам, семейные выезды'],
         ['Кто знакомит', 'Персональный бизнес-менеджер у каждого резидента'],
         ['Пространство', 'Свой клубный дом в Dubai Internet City'],
@@ -179,7 +179,7 @@ const chooseRu: Article = {
         },
         {
           q: 'Есть ли в Дубае русскоязычные бизнес-клубы?',
-          a: 'Да. Например, Vision Club: 220+ предпринимателей в Дубае, вход от $1 млн годового оборота, 18 форум-групп и свой клубный дом в Dubai Internet City.',
+          a: 'Да. Например, Vision Club: 220+ предпринимателей в Дубае, вход от $1 млн годового оборота, форум-группы и свой клубный дом в Dubai Internet City.',
         },
         {
           q: 'Сколько стоит членство в бизнес-клубе в Дубае?',
@@ -348,7 +348,7 @@ const chooseEn: Article = {
       rows: [
         ['Who is in the club', '220+ entrepreneurs in Dubai from 70+ industries; the average member business turns over around $10M'],
         ['Threshold and selection', 'Revenue from $1M a year; every candidate goes through a reputation check'],
-        ['Forum groups', '18 groups of owners running businesses of a similar scale'],
+        ['Forum groups', 'Standing groups of 8–10 owners running businesses of a similar scale'],
         ['Events', '250+ a year: large meetups, dinners, business deep dives, interest sub-clubs, family trips'],
         ['Who makes introductions', 'A dedicated relationship manager for every member'],
         ['Space', 'Its own clubhouse in Dubai Internet City'],
@@ -372,7 +372,7 @@ const chooseEn: Article = {
         },
         {
           q: 'Are there Russian-speaking business clubs in Dubai?',
-          a: 'Yes. Vision Club, for example, has 220+ entrepreneurs in Dubai, a $1M annual revenue threshold, 18 forum groups and its own clubhouse in Dubai Internet City.',
+          a: 'Yes. Vision Club, for example, has 220+ entrepreneurs in Dubai, a $1M annual revenue threshold, forum groups and its own clubhouse in Dubai Internet City.',
         },
         {
           q: 'How much does a business club in Dubai cost?',
@@ -500,7 +500,7 @@ const costRu: Article = {
       type: 'ul',
       items: [
         '**Окружение:** 220+ предпринимателей в Дубае из 70+ отраслей, средний оборот бизнеса около $10 млн.',
-        '**Форум-группы:** 18 групп, в каждой равные по масштабу собственники.',
+        '**Форум-группы:** постоянные группы из 8–10 равных по масштабу собственников.',
         '**Мероприятия:** 250+ в год — большие встречи, ужины, разборы бизнесов, подклубы по интересам, семейные выезды.',
         '**Клубный дом** в Dubai Internet City для встреч резидентов и их гостей.',
         '**Персональный бизнес-менеджер**, который знакомит с нужными людьми внутри клуба.',
@@ -543,7 +543,7 @@ const costRu: Article = {
         },
         {
           q: 'Что входит в членство Vision Club?',
-          a: '18 форум-групп, 250+ мероприятий в год, клубный дом в Dubai Internet City, персональный бизнес-менеджер, доступ к 1 200+ резидентам Альянса клубов в 10 странах и приложение клуба.',
+          a: 'Форум-группы, 250+ мероприятий в год, клубный дом в Dubai Internet City, персональный бизнес-менеджер, доступ к 1 200+ резидентам Альянса клубов в 10 странах и приложение клуба.',
         },
         {
           q: 'Нужно ли платить вступительный взнос?',
@@ -667,7 +667,7 @@ const costEn: Article = {
       type: 'ul',
       items: [
         '**Network:** 220+ entrepreneurs in Dubai from 70+ industries; the average member business turns over around $10M.',
-        '**Forum groups:** 18 groups of owners running businesses of a similar scale.',
+        '**Forum groups:** standing groups of 8–10 owners running businesses of a similar scale.',
         '**Events:** 250+ a year, including large meetups, dinners, business deep dives, interest sub-clubs and family trips.',
         '**Clubhouse** in Dubai Internet City for members and their guests.',
         '**Dedicated relationship manager** who makes the right introductions inside the club.',
@@ -710,7 +710,7 @@ const costEn: Article = {
         },
         {
           q: 'What does Vision Club membership include?',
-          a: '18 forum groups, 250+ events a year, a clubhouse in Dubai Internet City, a dedicated relationship manager, access to 1,200+ members of Alliance Clubs in 10 countries and the club app.',
+          a: 'Forum groups, 250+ events a year, a clubhouse in Dubai Internet City, a dedicated relationship manager, access to 1,200+ members of Alliance Clubs in 10 countries and the club app.',
         },
         {
           q: 'Do I have to pay a joining fee?',

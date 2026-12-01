@@ -149,7 +149,7 @@ const joinRu: Article = {
     { type: 'h2', id: 'first-month', text: 'Что происходит в первый месяц после вступления' },
     {
       type: 'p',
-      text: 'Первый месяц в Vision Club строится вокруг ваших целей: на онбординг-встрече бизнес-менеджер записывает 3 цели на год и подбирает под них первые знакомства и мероприятия. За месяц новый резидент обычно знакомится с несколькими предпринимателями, приходит на первые встречи и получает предложение войти в одну из 18 форум-групп.',
+      text: 'Первый месяц в Vision Club строится вокруг ваших целей: на онбординг-встрече бизнес-менеджер записывает 3 цели на год и подбирает под них первые знакомства и мероприятия. За месяц новый резидент обычно знакомится с несколькими предпринимателями, приходит на первые встречи и получает предложение войти в форум-группу.',
     },
     {
       type: 'cards',
@@ -157,7 +157,7 @@ const joinRu: Article = {
         { big: '3 цели', title: 'Онбординг-встреча', text: 'С бизнес-менеджером: цели, запросы, с кем нужны знакомства.' },
         { big: '220+', title: 'Первые знакомства', text: 'С резидентами под ваши задачи.' },
         { big: '250+', title: 'Мероприятия', text: 'Встреч в год в клубном доме и на выезде.' },
-        { big: '18', title: 'Форум-группа', text: 'Постоянная группа предпринимателей, встречается каждый месяц. [Зачем бизнесу форум-группы](/blog/zachem-biznesu-forum-gruppy/)' },
+        { big: '8–10', title: 'Форум-группа', text: 'Постоянная группа из 8–10 предпринимателей, встречается каждый месяц. [Как устроены форум-группы](/forum-gruppy/)' },
         { big: '1 200+', title: 'Альянс клубов', text: 'Доступ к резидентам партнёрских клубов в 10 странах.', variant: 'accent', wide: true },
       ],
     },
@@ -342,7 +342,7 @@ const joinEn: Article = {
     { type: 'h2', id: 'first-month', text: 'What happens in your first month' },
     {
       type: 'p',
-      text: 'Your first month at Vision Club is built around your goals: at the onboarding meeting your relationship manager records 3 goals for the year and plans your first introductions and events around them. In the first month a new member typically meets several entrepreneurs, attends their first events and is offered a place in one of 18 forum groups.',
+      text: 'Your first month at Vision Club is built around your goals: at the onboarding meeting your relationship manager records 3 goals for the year and plans your first introductions and events around them. In the first month a new member typically meets several entrepreneurs, attends their first events and is offered a place in a forum group.',
     },
     {
       type: 'cards',
@@ -350,7 +350,7 @@ const joinEn: Article = {
         { big: '3 goals', title: 'Onboarding meeting', text: 'With your relationship manager: goals, requests and the people you want to meet.' },
         { big: '220+', title: 'First introductions', text: 'To members who match your goals.' },
         { big: '250+', title: 'Events', text: 'A year at the clubhouse and off-site.' },
-        { big: '18', title: 'Forum group', text: 'A small, stable group of entrepreneurs that meets every month. [What a forum group is for business owners](/en/blog/what-is-a-forum-group-for-business-owners/)' },
+        { big: '8–10', title: 'Forum group', text: 'A stable group of 8–10 entrepreneurs that meets every month. [How forum groups work](/en/forum-groups/)' },
         { big: '1,200+', title: 'Alliance Clubs', text: 'Access to members of partner clubs in 10 countries.', variant: 'accent', wide: true },
       ],
     },

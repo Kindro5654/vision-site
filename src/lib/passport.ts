@@ -19,7 +19,6 @@ export const PASSPORT = {
     { label: 'Входной порог оборота', value: '$1 млн', labelEn: 'Minimum annual revenue', valueEn: '$1M' },
     { label: 'Средний оборот бизнеса', value: '~$10 млн', labelEn: 'Average member business revenue', valueEn: '~$10M' },
     { label: 'Мероприятий в год', value: '250+', labelEn: 'Events a year', valueEn: '250+' },
-    { label: 'Форум-групп', value: '18', labelEn: 'Forum groups', valueEn: '18' },
   ],
   advantages: [
     {

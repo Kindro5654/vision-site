@@ -19,7 +19,7 @@ const COPY = {
   ru: {
     title: 'Vision Club — факты и цифры о бизнес-клубе в Дубае',
     description:
-      'Vision Club в цифрах: основан в 2021 году, 220+ предпринимателей в Дубае из 70+ отраслей, 1 200+ резидентов Альянса, вход от $1 млн оборота, 250+ мероприятий в год, 18 форум-групп.',
+      'Vision Club в цифрах: основан в 2021 году, 220+ предпринимателей в Дубае из 70+ отраслей, 1 200+ резидентов Альянса, вход от $1 млн оборота, 250+ мероприятий в год и форум-группы.',
     updated: '28 ноября 2026',
     updatedShort: '28.11.2026',
     apply: 'Оставить заявку',
@@ -48,7 +48,7 @@ const COPY = {
     statDubai: ['предпринимателей', 'в Дубае'],
     statAlliance: (n: number) => ['резидентов Альянса', `в ${n} странах`],
     statEvents: ['мероприятий', 'в год'],
-    statForum: 'форум-групп',
+    statForum: 'человек в форум-группе',
     turnoverHead: 'Оборот бизнеса резидентов',
     kpiThreshold: 'порог входа',
     kpiThresholdPrefix: 'от ',
@@ -126,7 +126,7 @@ const COPY = {
       },
       {
         q: 'Сколько мероприятий проводит клуб?',
-        a: '250+ мероприятий в год: большие встречи, 18 форум-групп, ужины, разборы бизнесов, подклубы по интересам, выезды и встречи клубов Альянса.',
+        a: '250+ мероприятий в год: большие встречи, форум-группы, ужины, разборы бизнесов, подклубы по интересам, выезды и встречи клубов Альянса.',
       },
     ],
     allFacts: 'Все факты о клубе',
@@ -153,7 +153,7 @@ const COPY = {
   en: {
     title: 'Facts and figures about the business club in Dubai',
     description:
-      'Vision Club in numbers: founded in 2021, 220+ entrepreneurs in Dubai from 70+ industries, 1,200+ members across Alliance Clubs, a $1M annual revenue threshold, 250+ events a year and 18 forum groups.',
+      'Vision Club in numbers: founded in 2021, 220+ entrepreneurs in Dubai from 70+ industries, 1,200+ members across Alliance Clubs, a $1M annual revenue threshold, 250+ events a year and forum groups.',
     updated: '28 November 2026',
     updatedShort: '28.11.2026',
     apply: 'Apply',
@@ -182,7 +182,7 @@ const COPY = {
     statDubai: ['entrepreneurs', 'in Dubai'],
     statAlliance: (n: number) => ['Alliance Clubs members', `in ${n} countries`],
     statEvents: ['events', 'a year'],
-    statForum: 'forum groups',
+    statForum: 'people in a forum group',
     turnoverHead: 'Member business revenue',
     kpiThreshold: 'minimum to join',
     kpiThresholdPrefix: '',
@@ -260,7 +260,7 @@ const COPY = {
       },
       {
         q: 'How many events does the club hold?',
-        a: '250+ events a year: monthly gatherings, 18 forum groups, dinners, business deep dives, special-interest circles, trips and Alliance Clubs events.',
+        a: '250+ events a year: monthly gatherings, forum groups, dinners, business deep dives, special-interest circles, trips and Alliance Clubs events.',
       },
     ],
     allFacts: 'All facts about the club',
@@ -343,7 +343,6 @@ export default function AboutPage({ lang = 'ru' }: { lang?: Lang }) {
         threshold: fact('Minimum annual revenue'),
         avg: fact('Average member business revenue'),
         events: fact('Events a year'),
-        forum: fact('Forum groups'),
       }
     : {
         dubai: fact('Предпринимателей в Дубае'),
@@ -352,7 +351,6 @@ export default function AboutPage({ lang = 'ru' }: { lang?: Lang }) {
         threshold: fact('Входной порог оборота'),
         avg: fact('Средний оборот бизнеса'),
         events: fact('Мероприятий в год'),
-        forum: fact('Форум-групп'),
       };
   const advantages = PASSPORT.advantages.map((a) =>
     en ? { title: a.titleEn as string, body: a.bodyEn as string } : { title: a.title as string, body: a.body as string },
@@ -519,8 +517,10 @@ export default function AboutPage({ lang = 'ru' }: { lang?: Lang }) {
                 </div>
               </div>
               <div className="stat">
-                <div className="stat__value">{F.forum}</div>
-                <div className="stat__label">{t.statForum}</div>
+                <div className="stat__value">8–10</div>
+                <div className="stat__label">
+                  <Link href={href('forum', lang)}>{t.statForum}</Link>
+                </div>
               </div>
             </div>
 

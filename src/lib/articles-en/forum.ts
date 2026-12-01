@@ -92,7 +92,7 @@ export const forumEn: Article = {
     },
     {
       type: 'p',
-      text: 'In the Russian-speaking business world, the first fully fledged forum groups appeared in the 2010s: at first as local copies of Western formats, later adapted to the local context. Since its founding in 2021, Vision Club has built forum groups into the core of how the club works, and today it runs 18 of them.',
+      text: 'In the Russian-speaking business world, the first fully fledged forum groups appeared in the 2010s: at first as local copies of Western formats, later adapted to the local context. Since its founding in 2021, Vision Club has built forum groups into the core of how the club works.',
     },
     {
       type: 'callout',
