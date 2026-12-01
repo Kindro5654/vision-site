@@ -12,14 +12,15 @@ import { alternatesFor, href, OG_LOCALE, SCHEMA_LANG, type Lang } from '@/lib/i1
 
 const COPY = {
   ru: {
-    title: 'Блог Vision Club: бизнес в Дубае',
+    // « · Vision Club» дописывает шаблон корневого layout.
+    title: 'Блог о бизнесе в Дубае',
     description:
       'Статьи Vision Club для предпринимателей в Дубае: как выбрать бизнес-клуб, сколько стоит членство, форум-группы, партнёры и рынок ОАЭ.',
     home: 'Главная',
     blog: 'Блог',
   },
   en: {
-    title: 'Vision Club blog: doing business in Dubai',
+    title: 'Blog: doing business in Dubai',
     description:
       'Vision Club guides for entrepreneurs in Dubai: choosing a business club, membership costs, forum groups, finding partners and the UAE market.',
     home: 'Home',
