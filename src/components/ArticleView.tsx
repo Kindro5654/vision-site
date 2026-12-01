@@ -112,7 +112,7 @@ export default function ArticleView({ a }: { a: Article }) {
   const t = COPY[lang];
   const url = `${SITE.url}${articlePath(a.slug, lang)}`;
   const homeHref = href('home', lang);
-  const blogHref = anchor(lang, 'blog');
+  const blogHref = href('blog', lang);
 
   const jsonLd = {
     '@context': 'https://schema.org',

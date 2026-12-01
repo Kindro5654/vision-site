@@ -11,6 +11,7 @@ export const ROUTES = {
   clubhouse: { ru: '/klubnyi-dom/', en: '/en/clubhouse/' },
   about: { ru: '/o-klube/', en: '/en/about/' },
   privacy: { ru: '/privacy/', en: '/en/privacy/' },
+  blog: { ru: '/blog/', en: '/en/blog/' },
 } as const;
 
 export type PageKey = keyof typeof ROUTES;

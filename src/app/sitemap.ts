@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     }),
+    ...pair('blog', { lastModified: now, changeFrequency: 'weekly', priority: 0.8 }),
     ...pair('clubhouse', { lastModified: now, changeFrequency: 'monthly', priority: 0.8 }),
     ...ARTICLES.map((a) => {
       const h = articleLangHrefs(a);

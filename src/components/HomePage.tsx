@@ -20,7 +20,7 @@ import ContactWidget from '@/components/ContactWidget';
 import MainCTAModal from '@/components/MainCTAModal';
 import { HOMEPAGE_FAQ, HOMEPAGE_FAQ_EN } from '@/lib/faq';
 import { SITE } from '@/lib/site';
-import { CLUB_EVENTS, nextRecurrence, nextRecurrenceEnd } from '@/lib/events';
+import { CLUB_EVENTS } from '@/lib/events';
 import { SCHEMA_LANG, type Lang } from '@/lib/i18n';
 
 const CLUBHOUSE_VIDEO_ID = 'WDTME_9tmpQ';
@@ -85,9 +85,9 @@ export default function HomePage({ lang = 'ru' }: { lang?: Lang }) {
     address,
   };
 
-  // ItemList of Event entries. Placeholder next-month startDate signals recurring
-  // format; specific dated events are managed inside the app / CRM.
-  const validFrom = new Date().toISOString();
+  // Форматы встреч клуба — повторяющиеся услуги для резидентов, а не события с датой.
+  // Разметку Event не ставим: дат на сайте нет (они в приложении / CRM), а выдуманная дата
+  // нарушает правила Google для событий.
   const eventsLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -97,27 +97,15 @@ export default function HomePage({ lang = 'ru' }: { lang?: Lang }) {
       '@type': 'ListItem',
       position: i + 1,
       item: {
-        '@type': 'Event',
+        '@type': 'Service',
         name: lang === 'en' ? ev.en.title : ev.title,
         description: lang === 'en' ? ev.en.desc : ev.desc,
         ...(lang === 'en' ? { inLanguage: SCHEMA_LANG.en } : {}),
-        startDate: nextRecurrence(1),
-        endDate: nextRecurrenceEnd(1),
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        eventStatus: 'https://schema.org/EventScheduled',
-        location: clubhousePlace,
+        serviceType: lang === 'en' ? 'Business club meeting format' : 'Формат встреч бизнес-клуба',
         image: `${SITE.url}${ev.src}`,
-        organizer: { '@id': `${SITE.url}/#organization` },
-        performer: { '@id': `${SITE.url}/#organization` },
-        offers: {
-          '@type': 'Offer',
-          availability: 'https://schema.org/InStock',
-          category: 'MembershipOnly',
-          price: '0',
-          priceCurrency: 'AED',
-          validFrom,
-          url: lang === 'en' ? `${SITE.url}/en/#apply` : `${SITE.url}/#apply`,
-        },
+        provider: { '@id': `${SITE.url}/#organization` },
+        areaServed: { '@type': 'City', name: 'Dubai' },
+        availableChannel: { '@type': 'ServiceChannel', serviceLocation: clubhousePlace },
       },
     })),
   };

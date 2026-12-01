@@ -6,21 +6,23 @@ import { articlesFor, articlePath } from '@/lib/articles';
 import type { Lang } from '@/lib/i18n';
 import { asset } from '@/lib/site';
 
-export default function Blog({ lang = 'ru' }: { lang?: Lang }) {
+// asPage — та же сетка на отдельной странице /blog/ и /en/blog/: заголовок h1, на телефоне карточки столбиком.
+export default function Blog({ lang = 'ru', asPage = false }: { lang?: Lang; asPage?: boolean }) {
   const m = useMounted();
   const en = lang === 'en';
   const posts = articlesFor(lang);
+  const Heading = asPage ? 'h1' : 'h2';
   if (posts.length === 0) return null;
   return (
     <section
-      id="blog"
+      id={asPage ? undefined : 'blog'}
       className="vc-blog-root vc-sec"
       style={{
         position: 'relative',
         background: 'var(--bg)',
         color: 'var(--text)',
         overflow: 'hidden',
-        padding: '84px clamp(16px, 4vw, 96px) 96px',
+        padding: asPage ? '40px clamp(16px, 4vw, 96px) 96px' : '84px clamp(16px, 4vw, 96px) 96px',
       }}
     >
       <div style={{ position: 'relative', maxWidth: 2400, margin: '0 auto' }}>
@@ -33,7 +35,7 @@ export default function Blog({ lang = 'ru' }: { lang?: Lang }) {
               <span className="eyebrow-line" />
               <span className="eyebrow-text">{en ? 'Club journal' : 'Журнал клуба'}</span>
             </div>
-            <h2
+            <Heading
               className="osw"
               style={{
                 fontWeight: 700,
@@ -45,12 +47,19 @@ export default function Blog({ lang = 'ru' }: { lang?: Lang }) {
             >
               <span style={{ color: 'var(--heading)' }}>{en ? 'Blog' : 'Блог'}</span>{' '}
               <span style={{ color: 'var(--accent)' }}>Vision</span>
-            </h2>
+            </Heading>
+            {asPage && (
+              <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--muted-2)', marginTop: 18, maxWidth: 720 }}>
+                {en
+                  ? 'Guides for entrepreneurs in Dubai: how to choose a business club, what membership costs, forum groups, partners and the UAE market.'
+                  : 'Справки для предпринимателей в Дубае: как выбрать бизнес-клуб, сколько стоит членство, форум-группы, поиск партнёров и рынок ОАЭ.'}
+              </p>
+            )}
           </div>
         </div>
 
         <div
-          className="vc-blog-grid"
+          className={asPage ? 'vc-blog-grid vc-blog-grid--page' : 'vc-blog-grid'}
           style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 24 }}
         >
           {posts.map((p, i) => {
