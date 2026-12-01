@@ -48,7 +48,7 @@ const COPY = {
     facts: [
       { b: 'Dubai Internet City', s: 'Loft Offices 3, вход B' },
       { b: '2 этаж, офис 206', s: 'Al Sufouh 2, Dubai' },
-      { b: 'Пн–Сб 10:00–23:00', s: 'по предварительной записи' },
+      { b: 'Пн–Сб 9:00–21:00', s: 'по предварительной записи' },
       { b: 'Только свои', s: 'резиденты и приглашённые гости' },
     ],
     insideHead: ['Что происходит', 'внутри'],
@@ -82,7 +82,7 @@ const COPY = {
     addressSub: 'Dubai Internet City, Al Sufouh 2, Dubai, ОАЭ',
     openMap: 'Открыть в Google Maps →',
     hoursLabel: 'Режим работы',
-    hours: 'Пн–Сб 10:00–23:00 для резидентов и приглашённых гостей (по предварительной записи).',
+    hours: 'Пн–Сб 9:00–21:00 для резидентов и приглашённых гостей (по предварительной записи).',
     ways: [
       { b: 'Метро', p: 'Red Line, станция «Nakheel» или «Internet City» — 10–15 минут пешком до Loft Offices 3.', c: '#e53935' },
       { b: 'Такси / Careem', p: 'Назовите ориентир «Loft Offices 3, Dubai Internet City, Entrance B». Клубный дом на 2 этаже, офис 206.' },
@@ -117,7 +117,7 @@ const COPY = {
     facts: [
       { b: 'Dubai Internet City', s: 'Loft Offices 3, Entrance B' },
       { b: '2nd floor, Unit 206', s: 'Al Sufouh 2, Dubai' },
-      { b: 'Mon–Sat, 10:00–23:00', s: 'by appointment' },
+      { b: 'Mon–Sat, 9:00–21:00', s: 'by appointment' },
       { b: 'Members only', s: 'members and invited guests' },
     ],
     insideHead: ['Inside the', 'Clubhouse'],
@@ -150,7 +150,7 @@ const COPY = {
     addressSub: 'Dubai Internet City, Al Sufouh 2, Dubai, UAE',
     openMap: 'Open in Google Maps →',
     hoursLabel: 'Opening hours',
-    hours: 'Mon–Sat, 10:00–23:00, for members and invited guests (by appointment).',
+    hours: 'Mon–Sat, 9:00–21:00, for members and invited guests (by appointment).',
     ways: [
       { b: 'Metro', p: 'Red Line to Nakheel or Internet City station, then a 10–15-minute walk to Loft Offices 3.', c: '#e53935' },
       { b: 'Taxi / Careem', p: 'Ask for “Loft Offices 3, Dubai Internet City, Entrance B”. The Clubhouse is on the 2nd floor, Unit 206.' },
@@ -257,8 +257,8 @@ export default function ClubhousePage({ lang = 'ru' }: { lang?: Lang }) {
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '10:00',
-      closes: '23:00',
+      opens: '09:00',
+      closes: '21:00',
       description: t.ldHours,
     },
   };

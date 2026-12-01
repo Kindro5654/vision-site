@@ -45,6 +45,7 @@ export const SITE = {
   },
   socials: {
     instagram: 'https://www.instagram.com/vision.club.dubai/',
+    facebook: 'https://www.facebook.com/BusinessCommunityDubai',
     linkedin: 'https://www.linkedin.com/company/vision-club-dubai',
     telegram: 'https://t.me/manager_vision_club',
   },

@@ -118,7 +118,7 @@ export default function RootDocument({ lang, children }: { lang: Lang; children:
     jobTitle: f.role,
   }));
 
-  const sameAs = [SITE.socials.instagram, SITE.socials.linkedin];
+  const sameAs = [SITE.socials.instagram, SITE.socials.facebook, SITE.socials.linkedin];
 
   const organizationLd = {
     '@context': 'https://schema.org',
