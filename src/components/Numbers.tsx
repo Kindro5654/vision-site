@@ -55,10 +55,15 @@ const COPY = {
   },
 };
 
+// В HTML с сервера — готовые цифры (p = 1): роботы поиска и ИИ не выполняют JS и видели «0+».
+// В браузере до появления блока на экране сбрасываем в 0 и анимируем как раньше.
 function useCountUp(active: boolean, dur = 1150): number {
-  const [p, setP] = useState(0);
+  const [p, setP] = useState(1);
   useEffect(() => {
-    if (!active) return;
+    if (!active) {
+      setP(0);
+      return;
+    }
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
