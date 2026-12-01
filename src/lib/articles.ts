@@ -1,6 +1,7 @@
 import type { Lang } from '@/lib/i18n';
 import { REFERENCE_ARTICLES } from '@/lib/articles-reference';
 import { TRANSLATED_EN_ARTICLES } from '@/lib/articles-en';
+import { JOIN_ARTICLES } from '@/lib/articles-join';
 
 export type Block =
   | { type: 'p'; text: string }
@@ -797,6 +798,7 @@ export const ARTICLES: Article[] = [
   },
   ...REFERENCE_ARTICLES,
   ...TRANSLATED_EN_ARTICLES,
+  ...JOIN_ARTICLES,
 ];
 
 export const articleLang = (a: Article): Lang => a.lang ?? 'ru';

@@ -39,6 +39,8 @@ const COPY: Record<
       { label: 'Резиденты', href: '/#residents' },
       { label: 'Спикеры', href: '/#speakers' },
       { label: 'Клубный дом', href: '/klubnyi-dom/' },
+      { label: 'Как вступить', href: '/blog/kak-vstupit-v-vision-club/' },
+      { label: 'Блог', href: '/blog/' },
     ],
     formatLinks: [
       { label: 'Мероприятия', href: '/#events' },
@@ -63,6 +65,8 @@ const COPY: Record<
       { label: 'Members', href: '/en/#residents' },
       { label: 'Speakers', href: '/en/#speakers' },
       { label: 'Clubhouse', href: '/en/clubhouse/' },
+      { label: 'How to join', href: '/en/blog/how-to-join-vision-club/' },
+      { label: 'Blog', href: '/en/blog/' },
     ],
     formatLinks: [
       { label: 'Events', href: '/en/#events' },
