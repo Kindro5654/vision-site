@@ -9,6 +9,7 @@ export type Lang = 'ru' | 'en';
 export const ROUTES = {
   home: { ru: '/', en: '/en/' },
   clubhouse: { ru: '/klubnyi-dom/', en: '/en/clubhouse/' },
+  forum: { ru: '/forum-gruppy/', en: '/en/forum-groups/' },
   about: { ru: '/o-klube/', en: '/en/about/' },
   privacy: { ru: '/privacy/', en: '/en/privacy/' },
   blog: { ru: '/blog/', en: '/en/blog/' },

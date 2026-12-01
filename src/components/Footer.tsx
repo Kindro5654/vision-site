@@ -44,7 +44,7 @@ const COPY: Record<
     ],
     formatLinks: [
       { label: 'Мероприятия', href: '/#events' },
-      { label: 'Форум-группы', href: '/blog/zachem-biznesu-forum-gruppy/' },
+      { label: 'Форум-группы', href: '/forum-gruppy/' },
       { label: 'Альянс клубов', href: '/#alliance' },
       { label: 'Приложение', href: '/#app' },
     ],
@@ -70,7 +70,7 @@ const COPY: Record<
     ],
     formatLinks: [
       { label: 'Events', href: '/en/#events' },
-      { label: 'Forum groups', href: '/en/#events' },
+      { label: 'Forum groups', href: '/en/forum-groups/' },
       { label: 'Alliance Clubs', href: '/en/#alliance' },
       { label: 'App', href: '/en/#app' },
     ],

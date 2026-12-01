@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     ...pair('blog', { lastModified: now, changeFrequency: 'weekly', priority: 0.8 }),
     ...pair('clubhouse', { lastModified: now, changeFrequency: 'monthly', priority: 0.8 }),
+    ...pair('forum', { lastModified: now, changeFrequency: 'monthly', priority: 0.8 }),
     ...ARTICLES.map((a) => {
       const h = articleLangHrefs(a);
       return {
