@@ -20,7 +20,7 @@ const COPY = {
   ru: {
     title: 'Форум-группы Vision Club — закрытый совет равных в Дубае',
     description:
-      'Форум-группа Vision Club: 8–10 предпринимателей раз в месяц на 4 часа делятся опытом под NDA. 18 групп, модератор, ретрит раз в год. Как устроено и как попасть.',
+      'Форум-группа Vision Club: 8–10 предпринимателей раз в месяц на 4 часа делятся опытом под NDA. Модератор, ретрит раз в год. Как устроено и как попасть в группу.',
     ldName: 'Форум-группы Vision Club',
     apply: 'Оставить заявку',
     logoAria: 'Vision Club — на главную',
@@ -30,15 +30,15 @@ const COPY = {
     pill: 'Основной формат клуба',
     h1: ['Форум-группы', 'Vision Club'],
     heroAlt: 'Резиденты Vision Club на встрече в клубном доме',
-    lead: 'Форум-группа Vision Club — постоянный круг из 8–10 предпринимателей, которые раз в месяц на 4 часа собираются в клубном доме и разбирают бизнес- и личные задачи через собственный опыт, без советов и оценок. Всё сказанное остаётся внутри: каждый участник подписывает NDA. Сейчас в клубе 18 таких групп.',
+    lead: 'Форум-группа Vision Club — постоянный круг из 8–10 предпринимателей, которые раз в месяц на 4 часа собираются в клубном доме и разбирают бизнес- и личные задачи через собственный опыт, без советов и оценок. Всё сказанное остаётся внутри: каждый участник подписывает NDA.',
     heroCta: 'Хочу в форум-группу →',
     heroMore: 'Как это устроено',
     factsAria: 'Коротко',
     facts: [
       { b: '8–10 человек', s: 'постоянный состав' },
       { b: '4 часа в месяц', s: 'офлайн в клубном доме или онлайн' },
-      { b: '18 групп', s: 'работают в клубе' },
-      { b: 'NDA и ретрит', s: 'бессрочная тайна, выезд раз в год' },
+      { b: 'NDA бессрочно', s: 'запись встреч запрещена' },
+      { b: 'Ретрит раз в год', s: '3 дня на выезде' },
     ],
     whatHead: ['Что такое', 'форум-группа'],
     whatSub:
@@ -121,7 +121,7 @@ const COPY = {
       { b: 'Годы вместе', s: 'Встреча раз в месяц и ретрит раз в год.' },
     ],
     voicesHead: ['Что говорят', 'резиденты'],
-    voicesSub: 'Участники 18 форум-групп Vision чаще всего говорят не о сделках, а о доверии и поддержке, которую трудно найти где-то ещё. Вот 4 отзыва из закрытых чатов групп.',
+    voicesSub: 'Участники форум-групп Vision чаще всего говорят не о сделках, а о доверии и поддержке, которую трудно найти где-то ещё. Вот 4 отзыва из закрытых чатов групп.',
     voices: [
       'Из раза в раз я начинаю верить в то, что такие комьюнити могут существовать в реальности годами.',
       'После встречи все почувствовали такое облегчение и поддержку, которую ни один психолог не даст.',
@@ -167,7 +167,7 @@ const COPY = {
   en: {
     title: 'Vision Club Forum Groups — a private peer board in Dubai',
     description:
-      'Vision Club forum groups: 8–10 entrepreneurs meet 4 hours a month to share experience under an NDA. 18 groups, a moderator, a yearly retreat. How to join.',
+      'Vision Club forum groups: 8–10 entrepreneurs meet 4 hours a month to share experience under an NDA. A moderator, a yearly retreat. How it works and how to join.',
     ldName: 'Vision Club Forum Groups',
     apply: 'Apply',
     logoAria: 'Vision Club — home page',
@@ -177,15 +177,15 @@ const COPY = {
     pill: 'The club’s core format',
     h1: ['Forum groups', 'at Vision Club'],
     heroAlt: 'Vision Club members at a session in the Clubhouse',
-    lead: 'A Vision Club forum group is a standing circle of 8–10 entrepreneurs who meet for four hours once a month to work through business and personal challenges by sharing their own experience, with no advice and no judgement. Everything said stays in the room: every member signs an NDA. The club currently runs 18 groups.',
+    lead: 'A Vision Club forum group is a standing circle of 8–10 entrepreneurs who meet for four hours once a month to work through business and personal challenges by sharing their own experience, with no advice and no judgement. Everything said stays in the room: every member signs an NDA.',
     heroCta: 'Join a forum group →',
     heroMore: 'How it works',
     factsAria: 'At a glance',
     facts: [
       { b: '8–10 people', s: 'the same members every time' },
       { b: '4 hours a month', s: 'at the Clubhouse or online' },
-      { b: '18 groups', s: 'running in the club' },
-      { b: 'NDA and retreat', s: 'lifelong confidentiality, one retreat a year' },
+      { b: 'Lifelong NDA', s: 'no recording of sessions' },
+      { b: 'Yearly retreat', s: '3 days away' },
     ],
     whatHead: ['What is a', 'forum group'],
     whatSub:
@@ -268,7 +268,7 @@ const COPY = {
       { b: 'Years together', s: 'One session a month and one retreat a year.' },
     ],
     voicesHead: ['What members', 'say'],
-    voicesSub: 'Members of Vision’s 18 forum groups talk less about deals and more about trust and support they find nowhere else. Here are 4 comments from the groups’ private chats.',
+    voicesSub: 'Members of Vision’s forum groups talk less about deals and more about trust and support they find nowhere else. Here are 4 comments from the groups’ private chats.',
     voices: [
       'Time after time I come to believe that communities like this can really last for years.',
       'After the session everyone felt a relief and support that no therapist could give.',
