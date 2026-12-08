@@ -17,7 +17,7 @@ const COPY = {
     crumbsAria: 'Хлебные крошки',
     home: 'Главная',
     h1: 'Политика конфиденциальности',
-    updated: 'Редакция от 25 ноября 2026 г.',
+    updated: 'Редакция от 8 декабря 2026 г.',
     back: '← Вернуться на главную',
   },
   en: {
@@ -27,7 +27,7 @@ const COPY = {
     crumbsAria: 'Breadcrumb',
     home: 'Home',
     h1: 'Privacy Policy',
-    updated: 'Last updated: 25 November 2026',
+    updated: 'Last updated: 8 December 2026',
     back: '← Back to the home page',
   },
 } as const;
@@ -82,7 +82,9 @@ function BodyRu() {
         </li>
         <li>
           <strong>Переписка:</strong> сообщения, которые вы отправляете нам в Telegram,
-          WhatsApp или по почте.
+          WhatsApp, в директ Instagram или по почте. Сообщения из директа Instagram
+          @vision.club.dubai попадают в CRM-систему клуба вместе с вашим именем и ником, чтобы
+          менеджер клуба мог вам ответить.
         </li>
       </ul>
 
@@ -107,7 +109,7 @@ function BodyRu() {
       <h2>5. Кому мы передаём данные</h2>
       <p>
         Только подрядчикам, которые помогают работать Сервисам: хостинг и серверы,
-        CRM-система клуба, сервисы рассылки уведомлений, Meta (для статистики рекламы),
+        CRM-система клуба, сервисы рассылки уведомлений, Meta (для статистики рекламы и работы директа Instagram),
         Apple и Google (для работы приложения в их магазинах). Подрядчики получают только
         нужные им данные. Мы также раскрываем данные, если этого требует закон.
       </p>
@@ -167,8 +169,10 @@ function BodyEn() {
           identifier and, in the app, a push notification token.
         </li>
         <li>
-          <strong>Correspondence:</strong> messages you send us via Telegram, WhatsApp or
-          email.
+          <strong>Correspondence:</strong> messages you send us via Telegram, WhatsApp,
+          Instagram Direct or email. Messages sent to our Instagram account @vision.club.dubai
+          are delivered to the club&rsquo;s CRM system together with your name and username, so
+          that a club manager can reply to you.
         </li>
       </ul>
 
@@ -200,7 +204,7 @@ function BodyEn() {
       <p>
         We share data only with service providers who help us run the Services: hosting and
         server providers, the club&rsquo;s CRM system, notification delivery services, Meta
-        (for advertising statistics), and Apple and Google (so that the app can be offered in
+        (for advertising statistics and Instagram Direct messaging), and Apple and Google (so that the app can be offered in
         their stores). Each provider receives only the data it needs. We will also disclose
         data where the law requires us to do so.
       </p>
